@@ -239,6 +239,63 @@ def fig_three_steps(rules: list[dict], rows: list[dict]) -> None:
     write("three-steps.svg", W, H, "\n".join(b))
 
 
+# ---------------------------------------------------------------- figure 5: architecture
+
+def fig_architecture(rules: list[dict], rows: list[dict]) -> None:
+    W, H = 1080, 650
+    b = [f'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+         f'orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="{INK}"/></marker></defs>',
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="{CARD}" stroke="{LINE}" stroke-width="2"/>']
+
+    def box(x, y, w, h, title, sub=(), fill=PANEL, stroke=INK, tcol=INK):
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{CARD if fill == PANEL else fill}" '
+               f'stroke="{stroke}" stroke-width="2.5"/>']
+        n = len(sub)
+        top = y + h / 2 - (n * 11) + 2 if n else y + h / 2 + 8
+        out.append(text(x + w / 2, top, title, 22, tcol, 700, "middle"))
+        for j, line in enumerate(sub):
+            out.append(text(x + w / 2, top + 25 + 22 * j, line, 16, MUTED, 400, "middle"))
+        return "\n".join(out)
+
+    def arrow(d):
+        return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>'
+
+    # lane 1: static audit
+    b.append(f'<rect x="20" y="20" width="{W - 40}" height="310" rx="14" fill="{PANEL}" stroke="{LINE}" stroke-width="2"/>')
+    b.append(text(44, 58, "Before go-live: static audit (RQ1)", 24, INK, 700))
+    cy = 150
+    b.append(box(40, cy - 45, 160, 90, "Manifest", ["tools, data,", "declared controls"]))
+    b.append(box(240, cy - 45, 150, 90, "Audit", [f"{len(rules)} rules"]))
+    b.append(box(430, cy - 45, 170, 90, "Level cap", ["supported level,", "at most L4"]))
+    b.append(box(640, cy - 60, 210, 120, "CI gate", ["declared level above", "supported, or a", "high finding?"], stroke=INK))
+    b.append(box(890, cy - 75, 150, 56, "Pass", fill=GREEN_BG, stroke=GREEN, tcol=GREEN))
+    b.append(box(890, cy + 19, 150, 56, "Fail the build", fill=RED_BG, stroke=RED, tcol=RED))
+    b.append(box(130, 245, 360, 70, "Crosswalk", [f"{len(rows)} rows to MAS, NIST, ISO, EU"]))
+    for x1, x2 in ((200, 240), (390, 430), (600, 640)):
+        b.append(arrow(f"M {x1 + 2} {cy} H {x2 - 2}"))
+    b.append(arrow(f"M 315 {cy + 47} V 243"))
+    b.append(arrow(f"M 852 {cy - 20} H 870 V {cy - 47} H 888"))
+    b.append(arrow(f"M 852 {cy + 20} H 870 V {cy + 47} H 888"))
+    b.append(text(866, cy - 58, "no", 16, GREEN, 700, "middle"))
+    b.append(text(866, cy + 76, "yes", 16, RED, 700, "middle"))
+
+    # lane 2: run-time guard
+    y0 = 350
+    b.append(f'<rect x="20" y="{y0}" width="{W - 40}" height="280" rx="14" fill="{PANEL}" stroke="{LINE}" stroke-width="2"/>')
+    b.append(text(44, y0 + 38, "At run time: guard (RQ2)", 24, INK, 700))
+    gy = y0 + 115
+    b.append(box(40, gy - 45, 220, 90, "Agent proposes", ["a tool call"]))
+    b.append(box(330, gy - 52, 260, 104, "Guard", ["checks the mandate", "outside the model"]))
+    b.append(box(700, gy - 78, 340, 56, "ALLOW: tool runs", fill=GREEN_BG, stroke=GREEN, tcol=GREEN))
+    b.append(box(700, gy + 22, 340, 56, "DENY: tool does not run", fill=RED_BG, stroke=RED, tcol=RED))
+    b.append(box(280, y0 + 205, 360, 60, "Hash-chained decision log"))
+    b.append(arrow(f"M 262 {gy} H 328"))
+    b.append(arrow(f"M 592 {gy - 20} H 645 V {gy - 50} H 698"))
+    b.append(arrow(f"M 592 {gy + 20} H 645 V {gy + 50} H 698"))
+    b.append(arrow(f"M 460 {gy + 54} V {y0 + 203}"))
+    write("architecture.svg", W, H, "\n".join(b))
+
+
 # ---------------------------------------------------------------- figure 4: crosswalk gaps
 
 def fig_crosswalk_gaps(rules: list[dict], rows: list[dict]) -> dict:
@@ -283,6 +340,7 @@ def main() -> None:
     hero = fig_hero_blocked()
     calls = fig_guard_terminal()
     fig_three_steps(rules, rows)
+    fig_architecture(rules, rows)
     best = fig_crosswalk_gaps(rules, rows)
 
     # Print the numbers the README quotes, so that the text can be checked against them.

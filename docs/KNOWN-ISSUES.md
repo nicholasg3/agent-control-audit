@@ -36,4 +36,4 @@ Ordered by how much they matter to a real user.
 ## Not yet built
 
 - A published release of the Action on the GitHub Marketplace.
-- A screen recording of the demo.
+- A screen recording of the demo. An animated terminal figure exists ([`docs/figures/guard-terminal.svg`](figures/guard-terminal.svg)). It is generated from the real output of the demo, not captured from a screen.

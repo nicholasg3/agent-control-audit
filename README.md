@@ -46,25 +46,7 @@ The rest of this page is the full account, in the order of a research paper.
 
 ## 4. Design and method
 
-```mermaid
-flowchart LR
-  subgraph S["Before go-live: static audit (RQ1)"]
-    direction LR
-    M["Manifest<br/>tools, data, declared controls"] --> A["Audit<br/>25 rules"]
-    A --> X["Crosswalk<br/>119 rows to MAS, NIST, ISO, EU"]
-    A --> L["Level cap<br/>supported level, at most L4"]
-    L --> C{"CI gate<br/>declared level above supported,<br/>or a high finding?"}
-    C -- no --> P["Pass"]
-    C -- yes --> F["Fail the build"]
-  end
-  subgraph R["At run time: guard (RQ2)"]
-    direction LR
-    T["Agent proposes<br/>a tool call"] --> G{"Guard<br/>checks the mandate<br/>outside the model"}
-    G -- ALLOW --> E["Tool runs"]
-    G -- DENY --> D["Tool does not run"]
-    G --> H["Hash-chained<br/>decision log"]
-  end
-```
+![Architecture in two lanes. Before go-live, a manifest goes to the audit, which feeds the crosswalk and a level cap; a CI gate passes the build or fails it. At run time, the guard checks each proposed tool call against the mandate outside the model, allows or denies it, and writes a hash-chained decision log.](docs/figures/architecture.svg)
 
 *Architecture. The audit reads a declaration before go-live. The guard checks each proposed action at run time.*
 
