@@ -21,7 +21,7 @@ Each requirement, where it is met, and the test or check that shows it. Status a
 |---|---|---|---|
 | R9 | Each rule has at least one framework reference or a stated reason why none applies | `crosswalk/crosswalk.csv` | `Crosswalk.test_every_rule_mapped_or_explained` |
 | R10 | Reference numbers only from the published text; a source link to the right document and a status per row | `status` column: MAS, NIST and EU AI Act rows `verified` in the primary text; ISO/IEC 42001 rows `secondary` (paywalled) | `Crosswalk.test_reference_matches_source_document` (each reference prefix links to its own document) |
-| R11 | Coverage stated accurately; no invented mappings | Coverage table in `crosswalk/README.md`; README first screen | manual review |
+| R11 | Coverage stated accurately; no invented mappings | Coverage table in `crosswalk/README.md`; README Section 5.4 | manual review |
 
 ## Guard
 
@@ -33,7 +33,7 @@ Each requirement, where it is met, and the test or check that shows it. Status a
 | R15 | Approval only from an out-of-band source, single use | approvals callback or file; approval in the action denied; duplicate records used in file order | `test_matching_approval_records_are_used_in_order`, `Approvals` (5 tests), `CLI.test_check_cli_loads_approval_example`, `CLI.test_demo_rejects_approval_kwarg` |
 | R16 | Mandate typos fail loudly | strict mandate schema | `MandateValidation` (3 tests) |
 | R17 | Tamper evidence: edit, removal, truncation, deletion; full rewrite with a key | hash chain + head file + optional HMAC (DECISIONS D11) | `LogIntegrity` (7 tests, including the two documented limits), `Stateful.test_deleted_entry_detected`, `Stateful.test_corrupt_log_denies_and_records_rejection` |
-| R18 | Limits of tamper evidence stated | README "Limits", KNOWN-ISSUES 5-6, METHOD | manual review |
+| R18 | Limits of tamper evidence stated | README "Limitations", KNOWN-ISSUES 5-6, METHOD | manual review |
 
 ## Acceptance
 

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 764" width="1190" height="764" role="img">
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}.mono,.mono text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<rect x="1" y="1" width="1188" height="762" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="40" y="54" font-size="25" fill="#1f2328" font-weight="700" text-anchor="start">12 of 25 rules lack a reference in at least one framework</text>
+<text x="40" y="86" font-size="16" fill="#59636e" font-weight="400" text-anchor="start">Strongest fit grade per rule and framework, from crosswalk/crosswalk.csv. The other rules have a reference in all four.</text>
+<text x="555.0" y="134" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle">MAS</text>
+<text x="725.0" y="134" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle">NIST AI RMF</text>
+<text x="895.0" y="134" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle">ISO/IEC 42001</text>
+<text x="1065.0" y="134" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle">EU AI Act</text>
+<text x="370" y="178" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Tool access not declared</text>
+<text x="452" y="178" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">DECL-1</text>
+<rect x="473" y="153" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="178" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="153" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="725.0" y="178" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="813" y="153" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="895.0" y="178" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<rect x="983" y="153" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="178" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="222" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Money movement without a limit</text>
+<text x="452" y="222" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">LIM-1</text>
+<rect x="473" y="197" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="555.0" y="222" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="643" y="197" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="222" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="197" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="895.0" y="222" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="983" y="197" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="222" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="266" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Limit enforced only in the prompt</text>
+<text x="452" y="266" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">LIM-2</text>
+<rect x="473" y="241" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="555.0" y="266" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="643" y="241" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="266" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="241" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="895.0" y="266" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="983" y="241" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="266" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="310" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">No aggregate limit</text>
+<text x="452" y="310" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">LIM-3</text>
+<rect x="473" y="285" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="555.0" y="310" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<rect x="643" y="285" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="310" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="285" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="895.0" y="310" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="983" y="285" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="310" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="354" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Write tool without a rate limit</text>
+<text x="452" y="354" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">RATE-1</text>
+<rect x="473" y="329" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="555.0" y="354" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="643" y="329" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="354" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="329" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="895.0" y="354" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="983" y="329" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="354" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="398" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Agent can read raw credentials</text>
+<text x="452" y="398" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">CRED-1</text>
+<rect x="473" y="373" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="398" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="373" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="725.0" y="398" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="813" y="373" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="895.0" y="398" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<rect x="983" y="373" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="398" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="442" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Credentials broader than needed</text>
+<text x="452" y="442" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">CRED-2</text>
+<rect x="473" y="417" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="442" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="417" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="442" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="417" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="895.0" y="442" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="983" y="417" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="442" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="486" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">External send without destination allowlist</text>
+<text x="452" y="486" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">EXF-1</text>
+<rect x="473" y="461" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="486" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="461" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="725.0" y="486" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="813" y="461" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="895.0" y="486" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="983" y="461" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="486" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="530" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">No declared data purpose</text>
+<text x="452" y="530" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">PURP-1</text>
+<rect x="473" y="505" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="555.0" y="530" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="643" y="505" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="725.0" y="530" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="813" y="505" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="895.0" y="530" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="983" y="505" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="530" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="574" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Log retention too short</text>
+<text x="452" y="574" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">LOG-2</text>
+<rect x="473" y="549" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="555.0" y="574" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<rect x="643" y="549" width="164" height="38" rx="6" fill="#cce3fd" stroke="#cce3fd" stroke-width="1.5"/>
+<text x="725.0" y="574" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">indirect</text>
+<rect x="813" y="549" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="895.0" y="574" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="983" y="549" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="1065.0" y="574" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<text x="370" y="618" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">Open evaluation failures</text>
+<text x="452" y="618" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">EVAL-4</text>
+<rect x="473" y="593" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="618" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="593" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="725.0" y="618" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="813" y="593" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="895.0" y="618" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="983" y="593" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="618" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="370" y="662" font-size="17" fill="#1f2328" font-weight="400" text-anchor="end">No escalation rule</text>
+<text x="452" y="662" font-size="15" fill="#59636e" font-weight="600" text-anchor="end" class="mono">ESC-1</text>
+<rect x="473" y="637" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="555.0" y="662" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="643" y="637" width="164" height="38" rx="6" fill="#0f4a96" stroke="#0f4a96" stroke-width="1.5"/>
+<text x="725.0" y="662" font-size="16" fill="#ffffff" font-weight="400" text-anchor="middle">direct</text>
+<rect x="813" y="637" width="164" height="38" rx="6" fill="#519ced" stroke="#519ced" stroke-width="1.5"/>
+<text x="895.0" y="662" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="middle">partial</text>
+<rect x="983" y="637" width="164" height="38" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1065.0" y="662" font-size="16" fill="#b42318" font-weight="600" text-anchor="middle">no clause found</text>
+<text x="40" y="718" font-size="15" fill="#59636e" font-weight="400" text-anchor="start">direct: asks for what the rule checks  ·  partial: covers part of it  ·  indirect: supports the aim, does not name the control</text>
+<text x="40" y="742" font-size="15" fill="#59636e" font-weight="400" text-anchor="start">ISO/IEC 42001 was read in public secondary sources. Fit grades are the author's judgement.</text>
+</svg>

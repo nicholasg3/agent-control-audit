@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "agent-control-audit: A static audit and runtime guard for AI agent controls"
+abstract: >-
+  A manifest audit that caps the autonomy level an AI agent's declared controls
+  support, a crosswalk of each rule to MAS, NIST AI RMF, ISO/IEC 42001 and EU AI
+  Act references with a verification status and a fit grade, and a runtime guard
+  that checks each tool call against a mandate before it runs.
+authors:
+  - family-names: Garcia
+    given-names: Nicholas Mac Gregor
+version: 0.2.0
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/nicholasg3/agent-control-audit"
+url: "https://github.com/nicholasg3/agent-control-audit"
+keywords:
+  - AI agents
+  - AI governance
+  - risk management
+  - runtime guard
+  - regulatory crosswalk
