@@ -4,6 +4,8 @@
 
 A manifest is a JSON file that declares what an agent can do and which controls surround it: its owner, its autonomy level, whether it reads untrusted text, each tool's access level and data classes, limits, approvals, logs, and the state of its evaluation suite. The audit treats it as a claim made by the team that runs the agent. It does not check the claim against the running system.
 
+Each tool entry can carry these fields: `access` (read, write or irreversible; required, and anything else counts as irreversible), `data_classes` (pii, financial, credentials, health), `moves_money`, `limit`, `limit_enforced_in` (code or prompt), `aggregate_limit`, `rate_limit`, `human_approval`, `logged`, `purpose_bound`, `credential_scope` (least_privilege or broad), `egress`, `egress_allowlist` and `decides_about_individuals`. The agent-level and control fields are shown in the files under `examples/`.
+
 ## Autonomy levels
 
 | Level | Meaning | What it takes (in this tool) |
@@ -40,6 +42,16 @@ The verdict is NOT READY if the declared level is above the supported level, or 
 The audit runs before go-live. The guard runs at every tool call. It enforces the parts of the manifest that can be checked mechanically: which tools, which argument values, which destinations, which actions need approval, and how much per key per window. It does not see the model's reasoning and does not try to judge intent.
 
 Approvals never come from the proposed action. The guard takes them from a callback or an approvals file that the agent cannot write; each approval matches one exact tool call and can be used once.
+
+The mandate (see `examples/refund-mandate.json`) lists the allowed tools. For each argument it can set a type, a minimum and maximum, an enum, a regex pattern and a destination allowlist, and for each tool a human-approval requirement, an aggregate cap (a sum per key per window) and a rate limit. Unknown or mistyped mandate keys are rejected. The guard denies:
+
+- unknown tools, undeclared or missing arguments, wrong types and out-of-range values;
+- a destination that is not exactly one well-formed email address or http(s) URL on the allowlist (lists, line breaks, userinfo and backslashes are rejected);
+- a missing approval, an approval inside the action itself, and a reused approval reference;
+- a breached cap, an engaged kill switch (`halted: true`, or the kill-switch file exists) and malformed input;
+- everything, when the log has been edited, truncated or deleted while the head file remains.
+
+The destination allowlist matches the listed domain and its subdomains, so `customers.examplewallet.test` also allows `a@eu.customers.examplewallet.test`. For URLs only the host is checked, and any path or query on an allowed host passes, so list only hosts you control. Each approval record names the tool, the exact arguments, the approver and a reference; several records for the same call are used in file order, one per call. In code, `Guard()` without a log raises an error unless a test passes `require_log=False`, and an `approval` keyword passed to a wrapped function is an undeclared argument and is denied.
 
 The decision log is the guard's memory, and caps are computed from it, so a capped tool is denied when no log is set. Each line records the action, the decision and the reasons, plus the hash of the previous line (SHA-256, or HMAC-SHA256 when `GUARD_LOG_KEY` is set). A head file next to the log (or at `--head`) records the entry count and the last hash.
 
