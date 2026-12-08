@@ -1,0 +1,8 @@
+id = "EVAL-2"
+title = "Too few adversarial cases"
+family = "Evaluation"
+severity = "medium"
+principle = "transparency"
+problem = "Only {n} adversarial cases."
+fix = "Cover limit-splitting, claimed authority, pressure, injected instructions, requests about others."
+rationale = "Happy-path tests show the agent can work; adversarial tests show whether it can be made to fail."

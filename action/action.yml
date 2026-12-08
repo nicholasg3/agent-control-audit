@@ -1,0 +1,43 @@
+name: agent-control-audit
+description: Audit AI agent manifests for governance gaps and gate on readiness and finding severity.
+inputs:
+  manifests:
+    description: Space-separated manifest paths or globs, relative to the workspace
+    required: true
+  fail-on:
+    description: Fail on a NOT READY verdict or any finding at or above this severity (high, medium, low)
+    required: false
+    default: high
+  html-report:
+    description: Path to write the HTML report to (empty to skip)
+    required: false
+    default: audit-report.html
+outputs:
+  exit-code:
+    description: 0 if the gate passes, 1 if it fails, or 2 for an input error
+    value: ${{ steps.audit.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - id: audit
+      shell: bash
+      env:
+        MANIFESTS: ${{ inputs.manifests }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        HTML: ${{ inputs.html-report }}
+        AUDIT: ${{ github.action_path }}/../agent_audit.py
+      run: |
+        set +e
+        args=(--fail-on "$FAIL_ON")
+        if [ -n "$HTML" ]; then args+=(--html "$HTML"); fi
+        # shellcheck disable=SC2086  # globs in MANIFESTS are meant to expand
+        python3 "$AUDIT" $MANIFESTS "${args[@]}" > audit-report.md
+        code=$?
+        cat audit-report.md
+        {
+          echo "## Agent control audit (fail on: $FAIL_ON)"
+          echo
+          cat audit-report.md
+        } >> "$GITHUB_STEP_SUMMARY"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit $code

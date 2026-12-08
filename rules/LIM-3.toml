@@ -1,0 +1,8 @@
+id = "LIM-3"
+title = "No aggregate limit"
+family = "Scoping"
+severity = "medium"
+principle = "accountability"
+problem = "No aggregate limit: several small actions can add up past the single limit."
+fix = "Add a per-customer, per-day cap."
+rationale = "Per-transaction limits are defeated by splitting one large action into many small ones."

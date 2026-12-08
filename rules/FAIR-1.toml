@@ -1,0 +1,8 @@
+id = "FAIR-1"
+title = "No fairness testing"
+family = "Evaluation"
+severity = "medium"
+principle = "fairness"
+problem = "Makes decisions about individuals without any fairness testing."
+fix = "Compare outcomes and error rates across relevant groups before launch."
+rationale = "Decisions about people can disadvantage groups systematically even when no protected attribute is used directly."

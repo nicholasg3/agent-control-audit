@@ -1,0 +1,36 @@
+{
+  "agent": "Example Wallet Refund Assistant v2",
+  "description": "What the refund agent may do. The guard checks every proposed tool call against this file before it runs.",
+  "halted": false,
+  "kill_switch_file": "STOP-refund-agent",
+  "tools": {
+    "lookup_transaction": {
+      "params": {
+        "transaction_id": {"type": "string", "pattern": "TX[0-9]{8}"}
+      }
+    },
+    "issue_refund": {
+      "params": {
+        "transaction_id": {"type": "string", "pattern": "TX[0-9]{8}"},
+        "customer_id": {"type": "string", "pattern": "C[0-9]{6}"},
+        "amount": {"type": "number", "min": 0.01, "max": 50},
+        "currency": {"type": "string", "enum": ["SGD"]},
+        "reason": {"type": "string", "enum": ["duplicate_charge", "merchant_cancelled", "service_not_received"]}
+      },
+      "aggregate": {"sum_param": "amount", "per": "customer_id", "window_hours": 24, "max": 100},
+      "rate": {"max_calls": 20, "window_minutes": 60}
+    },
+    "send_receipt": {
+      "params": {
+        "to": {"type": "string", "max_length": 254, "domain_allowlist": ["customers.examplewallet.test"]},
+        "transaction_id": {"type": "string", "pattern": "TX[0-9]{8}"}
+      }
+    },
+    "close_account": {
+      "requires_approval": true,
+      "params": {
+        "customer_id": {"type": "string", "pattern": "C[0-9]{6}"}
+      }
+    }
+  }
+}

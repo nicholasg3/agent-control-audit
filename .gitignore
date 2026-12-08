@@ -1,0 +1,7 @@
+__pycache__/
+*.jsonl
+*.jsonl.lock
+*.jsonl.rejected
+audit-report.html
+STOP-refund-agent
+*.jsonl.head

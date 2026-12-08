@@ -1,0 +1,9 @@
+# Lessons
+
+1. **Check the regulator's newest text before you map to it.** A consultation paper on the MAS Guidelines existed, but the final Guidelines had already been issued, with a different status and staged effective dates (Sections 5 and 6 apply a year later than Sections 3 and 4). A crosswalk built on the consultation paper would have been out of date on day one.
+2. **Read every clause number in the source document.** The FEAT accountability principles are 7–11, not 7–10, as one might assume. Every number in the crosswalk was read in a document, and each row says where.
+3. **Being honest about the guard's limits makes the demo stronger.** An in-limit injected refund passes. Showing it, and showing the aggregate cap stopping the next one, explains what the guard is for: bounding loss, not reading minds.
+4. **A test that string-matches the log format can silently pass.** An early tamper test edited `"amount": 10.0` but the log held `"amount": 10`, so nothing was tampered and the test failed for the wrong reason. Edit structured data structurally.
+5. **"Indirect" is a real answer.** No framework sets money limits for agents. Saying so in the crosswalk is more useful to a risk lead than stretching a clause to fit.
+6. **"Fails closed" is a claim to attack, not to assert.** An independent review broke the first version with one-line inputs: a comma-separated recipient list passed the destination allowlist, an `approval` field in the model's own request approved it, a misspelt mandate key switched a control off, and a missing log switched the caps off. Each claim in the README now has a regression test that reproduces the attack.
+7. **A hash chain alone is not tamper-evident against truncation.** Deleting the last lines leaves a valid chain. Recording the count and last hash in a separate head file, and keying the hashes, closes the cheap attacks; the remaining ones are written down.

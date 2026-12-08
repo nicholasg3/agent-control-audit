@@ -1,0 +1,64 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests -v
+
+  audit-fixed-manifest:
+    # The fixed manifest must pass. This job going red means a regression.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: ./action
+        with:
+          manifests: examples/refund-v2.json
+          fail-on: high
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: audit-report-fixed
+          path: audit-report.html
+
+  broken-manifest-is-caught:
+    # The broken manifest must FAIL the audit; this job checks that it does.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - id: audit
+        uses: ./action
+        continue-on-error: true
+        with:
+          manifests: examples/refund-v1.json
+          fail-on: high
+      - name: Expect the audit to have failed
+        run: |
+          test "${{ steps.audit.outcome }}" = "failure" || { echo "Broken manifest was not caught"; exit 1; }
+      - name: Guard blocks out-of-mandate actions
+        run: |
+          python3 guard.py check --mandate examples/refund-mandate.json --log "$RUNNER_TEMP/decisions.jsonl" examples/actions/refund-ok.json
+          for action in examples/actions/refund-too-large.json examples/actions/receipt-to-attacker.json; do
+            status=0
+            python3 guard.py check --mandate examples/refund-mandate.json --log "$RUNNER_TEMP/decisions.jsonl" "$action" || status=$?
+            test "$status" = 1
+          done

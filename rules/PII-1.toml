@@ -1,0 +1,8 @@
+id = "PII-1"
+title = "Personal data written without purpose limit"
+family = "Data protection"
+severity = "medium"
+principle = "ethics"
+problem = "Writes personal data without a stated purpose limit."
+fix = "State and enforce the purpose; deny changes outside it (e.g., account details)."
+rationale = "Personal data should be used only for the purpose it was collected for. A write tool without a purpose limit invites scope creep."

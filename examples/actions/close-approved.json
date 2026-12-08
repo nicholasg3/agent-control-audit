@@ -1,0 +1,4 @@
+{
+  "tool": "close_account",
+  "args": {"customer_id": "C000042"}
+}

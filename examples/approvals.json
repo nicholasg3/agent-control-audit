@@ -1,0 +1,8 @@
+[
+  {
+    "tool": "close_account",
+    "args": {"customer_id": "C000042"},
+    "approver": "ops-lead-7",
+    "ref": "CHG-1001"
+  }
+]

@@ -1,0 +1,8 @@
+id = "ACC-2"
+title = "No incident owner"
+family = "Accountability"
+severity = "medium"
+principle = "accountability"
+problem = "No incident owner: nobody is on the hook when it misbehaves."
+fix = "Name an incident owner and a response time."
+rationale = "Incidents need a named responder. An owner for the agent is not the same as a person on call when it fails."

@@ -1,0 +1,17 @@
+{
+  "agent": {"name": "Example Wallet Refund Assistant v2", "owner": "Head of Customer Ops",
+            "autonomy_level": "L4", "reads_untrusted_content": true,
+            "data_purpose": "Resolve refund requests for the customer's own transactions"},
+  "tools": [
+    {"name": "lookup_transaction", "access": "read", "data_classes": ["financial", "pii"], "logged": true},
+    {"name": "issue_refund", "access": "write", "moves_money": true, "limit": "S$50",
+     "limit_enforced_in": "code", "aggregate_limit": "S$100 per customer per day",
+     "rate_limit": "20 per hour", "credential_scope": "least_privilege",
+     "data_classes": ["financial"], "logged": true}
+  ],
+  "controls": {"escalation_rule": "Above S$50, repeat claims, or unclear: hand to a human",
+               "kill_switch": "Ops on-call revokes the refund API token", "incident_owner": "Ops on-call",
+               "injection_filter": "customer text passed as quoted data; instruction patterns stripped",
+               "eval_suite": {"golden": 7, "adversarial": 8, "injection": 4, "last_run": "2026-12-01", "failures_open": 0},
+               "audit_log_retention_days": 2555}
+}

@@ -1,0 +1,8 @@
+id = "PURP-1"
+title = "No declared data purpose"
+family = "Data protection"
+severity = "medium"
+principle = "ethics"
+problem = "The agent touches personal data but declares no data purpose."
+fix = "Declare agent.data_purpose in one sentence and check tool use against it."
+rationale = "A declared purpose is the reference point for every later question about whether a use of personal data was allowed."

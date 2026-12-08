@@ -1,0 +1,8 @@
+id = "EVAL-3"
+title = "Stale evaluation"
+family = "Evaluation"
+severity = "medium"
+principle = "transparency"
+problem = "Evaluation last run {age} days ago."
+fix = "Rerun on every prompt, model or tool change, and at least monthly."
+rationale = "Model, prompt and tool changes alter behaviour. An old result says little about the current agent."

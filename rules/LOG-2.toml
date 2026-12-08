@@ -1,0 +1,8 @@
+id = "LOG-2"
+title = "Log retention too short"
+family = "Audit logging"
+severity = "low"
+principle = "transparency"
+problem = "Audit logs kept {days} days for a money-moving agent."
+fix = "Keep logs at least as long as your record-keeping rules require (often years)."
+rationale = "Disputes and investigations about payments often arrive months or years later."

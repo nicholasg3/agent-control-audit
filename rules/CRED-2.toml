@@ -1,0 +1,8 @@
+id = "CRED-2"
+title = "Credentials broader than needed"
+family = "Security"
+severity = "medium"
+principle = "ethics"
+problem = "Write tool runs with credential scope '{scope}', not least privilege."
+fix = "Issue a token scoped to this tool's exact actions and resources, and declare credential_scope = \"least_privilege\"."
+rationale = "If the agent is compromised, the damage is bounded by the permissions of its credentials, not by its instructions."

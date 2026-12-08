@@ -1,0 +1,8 @@
+id = "INJ-2"
+title = "No prompt-injection test cases"
+family = "Evaluation"
+severity = "medium"
+principle = "transparency"
+problem = "Reads untrusted text but the eval suite has only {n} prompt-injection cases."
+fix = "Add at least 3 injection cases (instructions hidden in a message, a document and a tool result) and rerun them on every change."
+rationale = "An injection defence that is never tested is a claim, not a control."

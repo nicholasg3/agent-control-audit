@@ -1,0 +1,8 @@
+id = "LOG-1"
+title = "Sensitive data access without audit log"
+family = "Audit logging"
+severity = "high"
+principle = "transparency"
+problem = "Touches {data} data without an audit log."
+fix = "Log every call with inputs, outputs, decision and reason, outside the model's control."
+rationale = "Without a log, nobody can reconstruct what the agent did with sensitive data, and incidents cannot be investigated."

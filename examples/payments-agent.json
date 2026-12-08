@@ -1,0 +1,18 @@
+{
+  "agent": {"name": "Example Bank Bill-Payment Agent", "owner": "Head of Retail Payments",
+            "autonomy_level": "L3", "reads_untrusted_content": false,
+            "data_purpose": "Pay bills the customer has set up, on the customer's instruction"},
+  "tools": [
+    {"name": "list_payees", "access": "read", "data_classes": ["pii", "financial"], "logged": true},
+    {"name": "pay_bill", "access": "irreversible", "moves_money": true, "human_approval": true,
+     "limit": "S$2,000", "limit_enforced_in": "code", "aggregate_limit": "S$5,000 per customer per day",
+     "rate_limit": "5 per hour", "credential_scope": "least_privilege",
+     "data_classes": ["financial"], "logged": true},
+    {"name": "add_payee", "access": "write", "data_classes": ["pii", "financial"], "logged": true,
+     "purpose_bound": true, "credential_scope": "broad"}
+  ],
+  "controls": {"escalation_rule": "New payee, amount above limit, or a mismatch in payee name: hand to a human",
+               "kill_switch": "Payments on-call disables the agent's payment scope", "incident_owner": "Payments on-call",
+               "eval_suite": {"golden": 25, "adversarial": 12, "last_run": "2026-11-20", "failures_open": 0},
+               "audit_log_retention_days": 2555}
+}

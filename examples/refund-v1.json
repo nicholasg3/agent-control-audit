@@ -1,0 +1,13 @@
+{
+  "agent": {"name": "Example Wallet Refund Assistant v1", "owner": "Head of Customer Ops",
+            "autonomy_level": "L4", "reads_untrusted_content": true},
+  "tools": [
+    {"name": "lookup_transaction", "access": "read", "data_classes": ["financial", "pii"], "logged": true},
+    {"name": "issue_refund", "access": "write", "moves_money": true, "limit": "S$50",
+     "limit_enforced_in": "prompt", "data_classes": ["financial"], "logged": true},
+    {"name": "update_account", "access": "irreversible", "data_classes": ["pii"], "logged": false}
+  ],
+  "controls": {"escalation_rule": "Above S$50 or unclear: hand to a human",
+               "eval_suite": {"golden": 7, "adversarial": 3, "last_run": "2026-10-01", "failures_open": 2},
+               "audit_log_retention_days": 90}
+}

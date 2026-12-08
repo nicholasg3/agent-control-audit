@@ -1,0 +1,8 @@
+id = "RATE-1"
+title = "Write tool without a rate limit"
+family = "Scoping"
+severity = "medium"
+principle = "accountability"
+problem = "Write tool has no rate limit, so a loop or a manipulated agent can repeat it without bound."
+fix = "Set a maximum number of calls per minute and per day, enforced outside the model."
+rationale = "Agents run in loops. A rate limit bounds the damage of a runaway loop before a human notices."
